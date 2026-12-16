@@ -121,21 +121,19 @@ function Contact(){
   const [openForm,setOpenForm]=useState(null);
   const [waNote,setWaNote]=useState("");
   const [emNote,setEmNote]=useState("");
-  const [emSending,setEmSending]=useState(false);
   const toggle=(which)=>setOpenForm(openForm===which?null:which);
   const wa=(e)=>{ e.preventDefault(); const form=e.target; const f=new FormData(form);
     const phone=f.get("phone")?.trim();
     const text=`Hi Jawad, I'm ${f.get("name")}.${phone?` My phone: ${phone}.`:""} Project type: ${f.get("projectType")}. ${f.get("message")}`;
     window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`,"_blank");
     form.reset(); setWaNote("✓ WhatsApp opened with your message ready — just press send there."); };
-  const em=async(e)=>{ e.preventDefault(); const form=e.target; const f=new FormData(form);
-    setEmSending(true); setEmNote("");
-    try{
-      const res=await fetch(`https://formsubmit.co/ajax/${CONFIG.email}`,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name:f.get("name"),email:f.get("from"),_subject:f.get("subject")||"Project enquiry from portfolio",message:f.get("message")})});
-      if(!res.ok) throw new Error("send failed");
-      form.reset(); setEmNote("✓ Message sent — Jawad will reply to your email soon.");
-    }catch{ setEmNote("Could not send right now. Please try WhatsApp instead."); }
-    finally{ setEmSending(false); } };
+  const em=(e)=>{ e.preventDefault(); const form=e.target; const f=new FormData(form);
+    const payload={Name:f.get("name"),Email:f.get("from"),Subject:f.get("subject")||"Project enquiry",Message:f.get("message"),
+      _subject:"New portfolio inquiry — Jawad Ul Bahar",_template:"table",_captcha:"false",_replyto:f.get("from")};
+    form.reset(); setEmNote("✓ Message sent — Jawad will reply to your email soon.");
+    fetch(`https://formsubmit.co/ajax/${CONFIG.email}`,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(payload)})
+      .then(res=>{ if(!res.ok) throw new Error("send failed"); })
+      .catch(()=>setEmNote("Could not send right now. Please try WhatsApp instead.")); };
   return <section id="contact" className="section rv">
     <p className="eyebrow">07 · Contact</p>
     <h2>Have a project in mind? Let's build it.</h2>
@@ -170,7 +168,7 @@ function Contact(){
           <input name="from" type="email" placeholder="Your email" required/>
           <input name="subject" placeholder="Subject"/>
           <textarea name="message" placeholder="Tell me about your project" rows="3" required/>
-          <button className="btn gold" type="submit" disabled={emSending}>{emSending?"Sending…":"Send via Email"}</button>
+          <button className="btn gold" type="submit">Send via Email</button>
           {emNote&&<p className="form-note" role="status">{emNote}</p>}
         </form>
       </div>
