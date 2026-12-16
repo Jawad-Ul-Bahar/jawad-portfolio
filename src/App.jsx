@@ -68,7 +68,7 @@ function Chat(){
   useEffect(()=>{ if(boxRef.current) boxRef.current.scrollTop=boxRef.current.scrollHeight; },[msgs,open,lead]);
   const send=(text)=>{
     const q=(text??input).trim(); if(!q) return;
-    const next=[...msgs,{from:"me",text:q},{from:"bot",text:answer(q)}];
+    const next=[...msgs,{from:"me",text:q},{from:"bot",text:answer(q,msgs)}];
     setMsgs(m=>[...m,{from:"me",text:q}]); setInput("");
     setTimeout(()=>{ setMsgs(next); logChat(next); },450);
   };
