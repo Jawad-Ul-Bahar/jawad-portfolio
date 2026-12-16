@@ -66,19 +66,20 @@ function inboxHtml({ name, email, subject, message }) {
 function autoReplyHtml({ name }) {
   const first = esc(name.split(/\s+/)[0] || name);
   return card(`
-    <div style="background:#fdf6e3;padding:36px 44px;border-bottom:2px solid #c9a227;text-align:center">
-      <div style="width:64px;height:64px;line-height:64px;border-radius:50%;background:#c9a227;color:#ffffff;font-size:30px;margin:0 auto 16px;font-family:Georgia,serif">J</div>
-      <div style="color:#a8841a;letter-spacing:3px;font:700 12px Arial">&#10022; MESSAGE RECEIVED</div>
-      <div style="font-size:32px;line-height:1.25;margin-top:12px;color:#221c10">Thanks for reaching out,<br>${first}</div>
+    <div style="background:#fdf6e3;padding:24px 28px;border-bottom:2px solid #c9a227;text-align:center">
+      <div style="width:48px;height:48px;line-height:48px;border-radius:50%;background:#c9a227;color:#ffffff;font-size:24px;margin:0 auto 10px;font-family:Georgia,serif">J</div>
+      <div style="color:#a8841a;letter-spacing:3px;font:700 11px Arial">&#10022; MESSAGE RECEIVED</div>
+      <div style="font-size:26px;line-height:1.25;margin-top:8px;color:#221c10">Thanks for reaching out, ${first}</div>
     </div>
-    <div style="padding:32px 44px">
-      <p style="line-height:1.7;font-size:16px;color:#332b1a;margin:0">Your message has reached me safely. I personally read every inquiry, and I will get back to you shortly, usually within one business day.</p>
-      <div style="background:#faf5e9;border:1px solid #e8dcc0;border-radius:12px;padding:20px;margin:24px 0;line-height:1.7;color:#332b1a;font-size:16px">
+    <div style="padding:22px 28px">
+      <p style="line-height:1.6;font-size:15px;color:#332b1a;margin:0">Your message has reached me safely. I personally read every inquiry, and I will get back to you shortly, usually within one business day.</p>
+      <div style="background:#faf5e9;border:1px solid #e8dcc0;border-radius:12px;padding:16px;margin:18px 0;line-height:1.6;color:#332b1a;font-size:15px">
         <b style="color:#a8841a">How I Work</b><br>
-        I personally review every message and reply within one business day. If your matter is urgent, feel free to call or message me: <b>+92 313 3998234</b>
+        If your matter is urgent, feel free to call or message me:<br>
+        <b style="white-space:nowrap;font-size:17px">+92 313 3998234</b>
       </div>
-      <p style="line-height:1.7;font-size:16px;color:#332b1a;margin:0 0 20px">Meanwhile, feel free to explore my recent work and live demos:</p>
-      <a href="${PORTFOLIO}" style="display:block;text-align:center;background:#c9a227;color:#ffffff;text-decoration:none;padding:16px;border-radius:10px;font:700 16px Arial">View My Portfolio &nbsp;&rarr;</a>
+      <p style="line-height:1.6;font-size:15px;color:#332b1a;margin:0 0 16px">Meanwhile, feel free to explore my recent work and live demos:</p>
+      <a href="${PORTFOLIO}" style="display:block;text-align:center;background:#c9a227;color:#ffffff;text-decoration:none;padding:14px;border-radius:10px;font:700 15px Arial">View My Portfolio &nbsp;&rarr;</a>
     </div>`);
 }
 
@@ -130,7 +131,7 @@ export default async function handler(req, res) {
       to: email,
       replyTo: OWNER_EMAIL,
       subject: "Thanks for reaching out — Jawad Ul Bahar",
-      text: `Thanks for reaching out, ${name}.\n\nYour message has reached me safely. I personally review every message and reply within one business day. If your matter is urgent, feel free to call or message me: +92 313 3998234\n\nPortfolio: ${PORTFOLIO}\n\nJawad Ul Bahar\nFull-Stack AI Developer • Python • React • AI Automation`,
+      text: `Thanks for reaching out, ${name}.\n\nYour message has reached me safely. I will get back to you shortly, usually within one business day.\n\nIf your matter is urgent, feel free to call or message me:\n+92 313 3998234\n\nPortfolio: ${PORTFOLIO}\n\nJawad Ul Bahar\nFull-Stack AI Developer • Python • React • AI Automation`,
       html: autoReplyHtml({ name }),
     });
   } catch (err) {
