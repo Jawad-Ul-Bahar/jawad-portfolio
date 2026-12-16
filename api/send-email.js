@@ -74,7 +74,6 @@ function autoReplyHtml({ name }) {
     <div style="padding:22px 28px">
       <p style="line-height:1.6;font-size:15px;color:#332b1a;margin:0">Your message has reached me safely. I personally read every inquiry, and I will get back to you shortly, usually within one business day.</p>
       <div style="background:#faf5e9;border:1px solid #e8dcc0;border-radius:12px;padding:16px;margin:18px 0;line-height:1.6;color:#332b1a;font-size:15px">
-        <b style="color:#a8841a">How I Work</b><br>
         If your matter is urgent, feel free to call or message me:<br>
         <b style="white-space:nowrap;font-size:17px">+92 313 3998234</b>
       </div>
