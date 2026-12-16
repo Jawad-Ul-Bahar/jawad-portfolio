@@ -12,7 +12,9 @@ responsive.
   each linking to its GitHub repo and demo video
 - Services (AI-first), About with verified internship certificate, process
 - Contact: two separate forms — WhatsApp (opens a prefilled wa.me message) and
-  Email (sends directly via FormSubmit, no mail app opens)
+  Email (sends via Gmail SMTP through `api/send-email.js` — premium
+  off-white/gold inbox template to Jawad plus an auto-reply to the visitor;
+  no mail app opens)
 - PortfolioMind chat widget: answers from built-in knowledge in the visitor's
   browser (never sleeps), honest fallback, lead-capture form
 - Chat logging via a Vercel serverless function (`api/chat-log.js`) that works
@@ -52,15 +54,18 @@ Vercel the function runs automatically.
    this repository. Framework preset **Vite** is detected from `vercel.json`
    (build `npm run build`, output `dist`) — no settings to change.
 3. Deploy. Every future push to `main` redeploys automatically.
-4. Optional env vars (Vercel → Project → Settings → Environment Variables),
-   see `.env.example`: `DASHBOARD_PASSWORD`, and `RESEND_API_KEY` +
-   `NOTIFY_EMAIL` for an email copy of leads/chats. The site works without
-   any of them.
+4. Env vars (Vercel → Project → Settings → Environment Variables), see
+   `.env.example`: `SMTP_USER` + `SMTP_PASS` (Gmail App Password) power the
+   email form; without them the form honestly reports email is not
+   configured. Optional: `DASHBOARD_PASSWORD`, and `RESEND_API_KEY` +
+   `NOTIFY_EMAIL` for an email copy of leads/chats.
 
 ## Troubleshooting
 
 - `npm is not recognized` — Node.js is not installed or not on PATH; reinstall
   Node.js LTS and reopen the terminal.
 - Port 5173 busy — Vite picks the next free port and prints the URL; use that.
-- Email form first use — FormSubmit sends an activation email to the site
-  owner's inbox; click **Activate Form** once, then messages arrive directly.
+- Email form says "not configured" — set `SMTP_USER` and `SMTP_PASS`
+  (Gmail App Password, not the account password) in Vercel env vars and
+  redeploy. Locally Vite does not serve `/api/send-email`, so test the form
+  on the deployed site.
