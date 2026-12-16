@@ -130,10 +130,11 @@ function Contact(){
   const em=(e)=>{ e.preventDefault(); const form=e.target; const f=new FormData(form);
     const payload={Name:f.get("name"),Email:f.get("from"),Subject:f.get("subject")||"Project enquiry",Message:f.get("message"),
       _subject:"New portfolio inquiry — Jawad Ul Bahar",_template:"table",_captcha:"false",_replyto:f.get("from")};
-    form.reset(); setEmNote("✓ Message sent — Jawad will reply to your email soon.");
-    fetch(`https://formsubmit.co/ajax/${CONFIG.email}`,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(payload)})
-      .then(res=>{ if(!res.ok) throw new Error("send failed"); })
-      .catch(()=>setEmNote("Could not send right now. Please try WhatsApp instead.")); };
+    setEmNote("Sending…");
+    const send=()=>fetch(`https://formsubmit.co/ajax/${CONFIG.email}`,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(payload),keepalive:true})
+      .then(res=>{ if(!res.ok) throw new Error("send failed"); });
+    send().catch(()=>send()).then(()=>{ form.reset(); setEmNote("✓ Message sent — Jawad will reply to your email soon."); })
+      .catch(()=>setEmNote("Email service is slow right now — your message is still here, please press Send again or use WhatsApp.")); };
   return <section id="contact" className="section rv">
     <p className="eyebrow">07 · Contact</p>
     <h2>Have a project in mind? Let's build it.</h2>
