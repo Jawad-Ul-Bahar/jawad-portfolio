@@ -58,6 +58,15 @@ function Dashboard(){
   </main>;
 }
 
+
+function linkify(text){
+  const parts = String(text).split(/(https?:\/\/[^\s·]+|[^\s·]+@[^\s·]+\.[^\s·]+)/g);
+  return parts.map((part,i)=>{
+    if(/^https?:\/\//.test(part)) return <a key={i} href={part} target="_blank" rel="noreferrer" style={{color:"inherit",textDecoration:"underline",overflowWrap:"anywhere"}}>{part}</a>;
+    if(/^[^\s·]+@[^\s·]+\.[^\s·]+$/.test(part)) return <a key={i} href={"mailto:"+part} style={{color:"inherit",textDecoration:"underline",overflowWrap:"anywhere"}}>{part}</a>;
+    return part;
+  });
+}
 function Chat(){
   const [open,setOpen]=useState(false);
   const [msgs,setMsgs]=useState([{from:"bot",text:"Hi, I'm PortfolioMind — Jawad's AI assistant. Ask me about his skills, projects, pricing or services."}]);
@@ -90,7 +99,7 @@ function Chat(){
     {open && <div className="chat-panel">
       <div className="chat-head"><b>PortfolioMind</b><span>Jawad's AI assistant — knows his work</span></div>
       <div className="chat-msgs" ref={boxRef}>
-        {msgs.map((m,i)=><div key={i} className={"msg "+m.from}>{m.text}</div>)}
+        {msgs.map((m,i)=><div key={i} className={"msg "+m.from}>{linkify(m.text)}</div>)}
         {lead && !sent && <form className="lead-form" onSubmit={submitLead}>
           <input name="name" placeholder="Your name" autoComplete="name" required/>
           <input name="contact" placeholder="WhatsApp or email" required/>
@@ -144,7 +153,7 @@ function Contact(){
   return <section id="contact" className="section rv">
     <p className="eyebrow">07 · Contact</p>
     <h2>Have a project in mind? Let's build it.</h2>
-    <p className="sub">Demo first, no advance payment. Pick whichever way suits you — both forms reach me directly.</p>
+    <p className="sub">Pick whichever way suits you — both forms reach me directly, and I reply personally.</p>
     <div className="contact-mobile-toggle">
       <button type="button" className={openForm==="whatsapp"?"on":""} aria-expanded={openForm==="whatsapp"} onClick={()=>toggle("whatsapp")}>Message on WhatsApp</button>
       <button type="button" className={openForm==="email"?"on":""} aria-expanded={openForm==="email"} onClick={()=>toggle("email")}>Send an Email</button>
@@ -217,18 +226,18 @@ export default function App(){
     <header id="top" className="hero"><div className="mesh"><span className="blob b1"/><span className="blob b2"/><span className="blob b3"/></div><div className="hero-grid"><div className="hero-copy">
       <p className="kicker">Jawad Ul Bahar | Full-Stack AI Developer | Python • React • AI Automation | SQL &amp; MongoDB</p>
       <h1>I build <span className="grad">AI-powered software</span> that works for your business.</h1><p className="role-line">Specialising in <Rotator/></p>
-      <p className="sub">Chatbots that answer from your own live data, automation that saves hours, and complete web products — demo first, so you see it working before you pay anything.</p>
+      <p className="sub">Chatbots that answer from your own live data, automation that saves hours, and complete web products — built end to end and tested before handover. Based in Karachi, working remotely with clients in Pakistan and abroad, with flexible overlap hours by arrangement.</p>
       <div className="cta">
         <a className="btn gold" href="#contact">Let's Work Together</a>
         <a className="btn ghost" href="#work">View My Work</a>
         <a className="btn ghost" href="/Jawad-Ul-Bahar-CV.pdf" download>Download CV</a>
       </div>
-      </div><div className="photo-wrap"><div className="photo-card"><img className="hero-photo" src="/img/jawad-photo.png" alt="Jawad Ul Bahar"/><div className="photo-badge pb1">🤖 AI assistant in every build</div><div className="photo-badge pb2">🏆 Top 10 — Aptech Techwiz</div><div className="photo-badge pb3">⚡ Demo first · No advance</div></div></div></div>
+      </div><div className="photo-wrap"><div className="photo-card"><img className="hero-photo" src="/img/jawad-photo.png" alt="Jawad Ul Bahar"/><div className="photo-badge pb1">🤖 AI assistant in every build</div><div className="photo-badge pb2">🏆 Top 10 — Aptech Techwiz</div><div className="photo-badge pb3">🌍 Remote · Pakistan &amp; abroad</div></div></div></div>
       <div className="stats">
         <div><Counter to={8}/><span>shipped products</span></div>
         <div><Counter to={92} suffix="%"/><span>AssureX accuracy (synthetic test set)</span></div>
         <div><Counter to={71} suffix="/71"/><span>ClientHunter tests passing</span></div>
-        <div><Counter to={23} suffix="/23"/><span>PortfolioMind tests passing</span></div>
+        <div><Counter to={26} suffix="/26"/><span>PortfolioMind tests passing</span></div>
       </div>
     </header><Marquee/>
     <section id="work" className="section">
@@ -300,7 +309,7 @@ export default function App(){
         <li><b>Understand</b><span>We talk through what your business actually needs.</span></li>
         <li><b>Demo first</b><span>You see a working demo before committing to anything.</span></li>
         <li><b>Build</b><span>The full product, tested, with progress you can check.</span></li>
-        <li><b>Handover</b><span>Payment only after handover. No advance charges, ever.</span></li>
+        <li><b>Handover</b><span>Payment after handover, with no advance charges — terms agreed clearly before the build.</span></li>
       </ol>
     </section>
     <section className="section proof-sec rv"><p className="eyebrow">06 · Proof, not promises</p><h2>Every claim on this page can be checked</h2><div className="grid three">
@@ -309,10 +318,10 @@ export default function App(){
 <article className="card quote"><p>“Eight products, each with a demo video and a public repo. Click anything and verify it.”</p><b>GitHub, open for inspection</b></article></div></section>
     <Contact/>
     <footer><div className="foot-grid">
-      <div><p className="foot-name">Jawad Ul Bahar</p><p>Full-Stack AI Developer — Python • React • AI Automation | SQL &amp; MongoDB</p><p>Karachi, Pakistan · Working with clients worldwide</p></div>
+      <div><p className="foot-name">Jawad Ul Bahar</p><p>Full-Stack AI Developer — Python • React • AI Automation | SQL &amp; MongoDB</p><p>Karachi, Pakistan (UTC+5) · Remote with clients in Pakistan and abroad</p></div>
       <div><b>Explore</b><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div>
       <div><b>Connect</b><a href={CONFIG.github} target="_blank" rel="noreferrer">GitHub</a><a href={CONFIG.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={`https://wa.me/${CONFIG.whatsappNumber}`} target="_blank" rel="noreferrer">WhatsApp</a><a href={`mailto:${CONFIG.email}`}>Email</a><a href="/Jawad-Ul-Bahar-CV.pdf" download>Download CV</a></div>
-      <div><b>Start</b><p>Demo first, no advance payment. See it working before you commit.</p><a className="btn gold" href="#contact">Let's Work Together</a></div>
+      <div><b>Start</b><p>Tell me what you want to build — I reply personally, usually within one business day.</p><a className="btn gold" href="#contact">Let's Work Together</a></div>
     </div><div className="foot-base">© {new Date().getFullYear()} Jawad Ul Bahar — built with React, shipped with proof.</div></footer>
     <Chat/>
   </div>;

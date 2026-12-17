@@ -7,8 +7,8 @@ export const flagship = [
     desc:"A claim goes in, three checks run — tabular ML, a vision model on the damage photo, and OCR on documents — and a decision dossier comes out. 92% accuracy on the synthetic test set; uncertain cases go to a human reviewer. Top 10 project at Aptech Techwiz.",
     stack:"Python • FastAPI • XGBoost • Keras • OCR", repo:`${GH}/AssureX-Claim-Engine`, video:`${GH}/AssureX-Claim-Engine/blob/main/assurex-demo-full.mp4` },
   { name:"PortfolioMind", img:"/img/portfoliomind.webp", tag:"AI portfolio assistant",
-    desc:"A reusable AI assistant trained on my own portfolio — it answers visitors about my skills, projects and pricing, and captures leads. The chat widget on this page is the same engine, running live.",
-    stack:"Python • FastAPI • RAG retrieval • Embed widget", repo:`${GH}/PortfolioMind`, video:`${GH}/PortfolioMind/blob/main/portfoliomind-demo.mp4` },
+    desc:"A reusable AI assistant answering from curated, verified knowledge about my portfolio — skills, projects and pricing — with honest fallback instead of invented answers. The chat widget on this page is the same engine, running live.",
+    stack:"Python • FastAPI • Knowledge retrieval • Embed widget", repo:`${GH}/PortfolioMind`, video:`${GH}/PortfolioMind/blob/main/portfoliomind-demo.mp4` },
 ];
 export const products = [
   { name:"ZUFÉ Fashion Store", img:"/img/zufe.webp", desc:"E-commerce store with live Ask ZUFÉ assistant answering price and stock from the database.", repo:`${GH}/ZUFE-Fashion-Store`, video:`${GH}/ZUFE-Fashion-Store/blob/main/zufe-demo-2x.mp4` },
