@@ -84,7 +84,7 @@ html,body{overflow-x:hidden}
 }
 
 /* ===== Premium redesign ===== */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap');
+/* fonts loaded in index.html */
 :root{--bg:#f7f5f0;--surface:#fff;--text:#14120f;--muted:#5b564d;--border:#e6dfd2;--accent:#a87408;--gold:#c9971c;--gold2:#e8c15a;--ink:#171410}
 [data-theme="dark"]{--bg:#0d0c0a;--surface:#171512;--text:#f4f0e6;--muted:#a79d8c;--border:#2a261e;--accent:#e8c15a}
 body{font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
@@ -329,3 +329,14 @@ footer{background:var(--ink);color:#cfc6b4;margin-top:4rem;padding:3.4rem 5vw 1.
   .chat-fab{width:56px;height:56px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:1.45rem;line-height:1;right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
   .chat-fab .fab-label{display:none}
 }
+
+/* overnight audit fixes */
+.theme-btn{color:var(--text);font:inherit;font-weight:600;white-space:nowrap}
+.msg{overflow-wrap:anywhere}
+.dash-err{color:#e57373}
+[data-theme="light"] .dash-err{color:#b3261e}
+::placeholder{color:var(--muted);opacity:1}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[data-theme="dark"]{--border:#4a4234}
+.chat-panel{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+@media(max-width:760px){.nav-links a{display:none}.theme-btn{padding:.35rem .55rem}}

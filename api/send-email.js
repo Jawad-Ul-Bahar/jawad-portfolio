@@ -13,7 +13,7 @@ const env = process.env;
 const OWNER_EMAIL = "jawadulbahar@gmail.com";
 const PORTFOLIO = "https://jawad-portfolio-nine.vercel.app";
 const GITHUB = "https://github.com/Jawad-Ul-Bahar";
-const LINKEDIN = "https://www.linkedin.com/in/jawad-ul-bahar-041014311";
+const LINKEDIN = "https://www.linkedin.com/in/jawadulbahar";
 
 const clip = (v, n) => String(v ?? "").trim().slice(0, n);
 const esc = (v) =>

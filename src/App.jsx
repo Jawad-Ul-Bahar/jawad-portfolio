@@ -68,18 +68,22 @@ function Chat(){
   useEffect(()=>{ if(boxRef.current) boxRef.current.scrollTop=boxRef.current.scrollHeight; },[msgs,open,lead]);
   const send=(text)=>{
     const q=(text??input).trim(); if(!q) return;
-    const next=[...msgs,{from:"me",text:q},{from:"bot",text:answer(q,msgs)}];
+    const reply=answer(q,msgs);
     setMsgs(m=>[...m,{from:"me",text:q}]); setInput("");
-    setTimeout(()=>{ setMsgs(next); logChat(next); },450);
+    setTimeout(()=>{ setMsgs(m=>{ const next=[...m,{from:"bot",text:reply}]; logChat(next); return next; }); },450);
   };
-  const submitLead=(e)=>{
+  const submitLead=async(e)=>{
     e.preventDefault();
     const f=new FormData(e.target);
     const leadData={name:f.get("name"),contact:f.get("contact"),project:f.get("project")};
     logChat(msgs,{lead:leadData,finished:true});
-    const body=`Name: ${leadData.name}\nContact: ${leadData.contact}\nProject: ${leadData.project}`;
-    window.location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent("Project enquiry via PortfolioMind")}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    const isEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(leadData.contact||"");
+    try{
+      const r=await fetch("/api/send-email",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({name:leadData.name,email:isEmail?leadData.contact:CONFIG.email,subject:"Project enquiry via PortfolioMind",message:`Contact: ${leadData.contact}\nProject: ${leadData.project}`})});
+      if(!r.ok) throw new Error("send failed");
+      setSent(true);
+    }catch{ setMsgs(m=>[...m,{from:"bot",text:`I could not send that just now — please message Jawad directly on WhatsApp +92 313 3998234 or email ${CONFIG.email}.`}]); }
   };
   return (<>
     <button className="chat-fab" onClick={()=>{ if(open && msgs.length>1) logChat(msgs,{finished:true}); setOpen(!open); }} aria-label="Ask PortfolioMind">{open?"✕":<><span className="fab-icon" aria-hidden="true">💬</span><span className="fab-label"> Ask PortfolioMind</span></>}</button>
@@ -88,12 +92,12 @@ function Chat(){
       <div className="chat-msgs" ref={boxRef}>
         {msgs.map((m,i)=><div key={i} className={"msg "+m.from}>{m.text}</div>)}
         {lead && !sent && <form className="lead-form" onSubmit={submitLead}>
-          <input name="name" placeholder="Your name" required/>
+          <input name="name" placeholder="Your name" autoComplete="name" required/>
           <input name="contact" placeholder="WhatsApp or email" required/>
           <textarea name="project" placeholder="What do you want built?" rows="2" required/>
           <button className="btn gold" type="submit">Send to Jawad</button>
         </form>}
-        {sent && <div className="msg bot">Thanks — your email app should have opened with the details. Jawad will reply personally.</div>}
+        {sent && <div className="msg bot">Thanks — your details have been sent to Jawad. He will reply personally.</div>}
       </div>
       <div className="chat-chips">
         {["What are his skills?","Pricing?","Is he open to a job?"].map(c=><button key={c} onClick={()=>send(c)}>{c}</button>)}
@@ -101,7 +105,7 @@ function Chat(){
       </div>
       <form className="chat-input" onSubmit={e=>{e.preventDefault();send();}}>
         <input value={input} onChange={e=>setInput(e.target.value)} placeholder="Ask about Jawad…"/>
-        <button type="submit">➤</button>
+        <button type="submit" aria-label="Send message">➤</button>
       </form>
       <div className="chat-note">Answers come from Jawad's real portfolio — never invented. Chats are saved so Jawad can follow up.</div>
     </div>}
@@ -120,20 +124,23 @@ function SocialIcon({name}){return <svg className="social-icon" viewBox="0 0 24 
 function Contact(){
   const [openForm,setOpenForm]=useState(null);
   const [waNote,setWaNote]=useState("");
-  const [emNote,setEmNote]=useState("");
+  const [emNote,setEmNote]=useState(""); const [sending,setSending]=useState(false);
   const toggle=(which)=>setOpenForm(openForm===which?null:which);
   const wa=(e)=>{ e.preventDefault(); const form=e.target; const f=new FormData(form);
     const phone=f.get("phone")?.trim();
-    const text=`Hi Jawad, I'm ${f.get("name")}.${phone?` My phone: ${phone}.`:""} Project type: ${f.get("projectType")}. ${f.get("message")}`;
-    window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`,"_blank");
-    form.reset(); setWaNote("✓ WhatsApp opened with your message ready — just press send there."); };
+    const text=`Hi Jawad, I'm ${(f.get("name")||"").trim()}.${phone?` My phone: ${phone}.`:""} Project type: ${f.get("projectType")}. ${(f.get("message")||"").trim()}`;
+    const win=window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`,"_blank");
+    if(win){ form.reset(); setWaNote("✓ WhatsApp opened with your message ready — just press send there."); }
+    else setWaNote("Your browser blocked the WhatsApp window — please allow popups for this site and press Send again. Your message is still here."); };
   const em=(e)=>{ e.preventDefault(); const form=e.target; const f=new FormData(form);
-    const payload={name:f.get("name"),email:f.get("from"),subject:f.get("subject")||"Project enquiry",message:f.get("message")};
-    setEmNote("Sending…");
+    if(sending) return;
+    const payload={name:(f.get("name")||"").trim(),email:(f.get("from")||"").trim(),subject:(f.get("subject")||"").trim()||"Project enquiry",message:(f.get("message")||"").trim()};
+    setSending(true); setEmNote("Sending…");
     const send=()=>fetch("/api/send-email",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
       .then(async res=>{ if(!res.ok){ const d=await res.json().catch(()=>({})); throw new Error(d.error||"send failed"); } });
-    send().catch(()=>send()).then(()=>{ form.reset(); setEmNote("✓ Message sent — a confirmation email is on its way, and Jawad will reply soon."); })
-      .catch(err=>setEmNote(err.message&&err.message!=="send failed"?err.message:"Could not send right now — your message is still here, please press Send again or use WhatsApp.")); };
+    send().then(()=>{ form.reset(); setEmNote("✓ Message sent — Jawad will reply soon, usually within one business day."); })
+      .catch(err=>setEmNote(err.message&&err.message!=="send failed"?err.message:"Could not send right now — your message is still here, please press Send again or use WhatsApp."))
+      .finally(()=>setSending(false)); };
   return <section id="contact" className="section rv">
     <p className="eyebrow">07 · Contact</p>
     <h2>Have a project in mind? Let's build it.</h2>
@@ -147,8 +154,8 @@ function Contact(){
         <h3><span className="contact-icon">💬</span> Message on WhatsApp</h3>
         <p>Fastest reply — your message opens ready to send in WhatsApp.</p>
         <form className="cform" onSubmit={wa}>
-          <input name="name" placeholder="Your name" required/>
-          <input name="phone" type="tel" placeholder="Your phone (optional)"/>
+          <input name="name" placeholder="Your name" autoComplete="name" required/>
+          <input name="phone" type="tel" placeholder="Your phone (optional)" autoComplete="tel"/>
           <select name="projectType" defaultValue="Website" aria-label="Project type">
             <option>Website</option>
             <option>Software</option>
@@ -164,11 +171,11 @@ function Contact(){
         <h3><span className="contact-icon">✉️</span> Send an Email</h3>
         <p>Prefer email? Write it here and it lands straight in my inbox.</p>
         <form className="cform" onSubmit={em}>
-          <input name="name" placeholder="Your name" required/>
-          <input name="from" type="email" placeholder="Your email" required/>
+          <input name="name" placeholder="Your name" autoComplete="name" required/>
+          <input name="from" type="email" placeholder="Your email" autoComplete="email" required/>
           <input name="subject" placeholder="Subject"/>
           <textarea name="message" placeholder="Tell me about your project" rows="3" required/>
-          <button className="btn gold" type="submit">Send via Email</button>
+          <button className="btn gold" type="submit" disabled={sending}>{sending?"Sending…":"Send via Email"}</button>
           {emNote&&<p className="form-note" role="status">{emNote}</p>}
         </form>
       </div>
@@ -187,8 +194,14 @@ export default function App(){
   const [dash,setDash]=useState(()=>location.hash==="#/dashboard");
   useEffect(()=>{ const f=()=>setDash(location.hash==="#/dashboard");
     addEventListener("hashchange",f); return ()=>removeEventListener("hashchange",f); },[]);
-  const [dark,setDark]=useState(()=>new URLSearchParams(location.search).get("theme")==="dark");
-  useEffect(()=>{ document.documentElement.dataset.theme=dark?"dark":"light"; },[dark]);
+  const [dark,setDark]=useState(()=>{ const q=new URLSearchParams(location.search).get("theme");
+    if(q==="dark"||q==="light") return q==="dark";
+    try{ const saved=localStorage.getItem("theme"); if(saved) return saved==="dark"; }catch{}
+    return window.matchMedia?.("(prefers-color-scheme: dark)").matches||false; });
+  useEffect(()=>{ document.documentElement.dataset.theme=dark?"dark":"light";
+    document.documentElement.style.colorScheme=dark?"dark":"light";
+    try{ localStorage.setItem("theme",dark?"dark":"light"); }catch{}
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content",dark?"#0d0c0a":"#faf7f0"); },[dark]);
   useReveal();
   if(dash) return <Dashboard/>;
   return <div>
@@ -198,7 +211,7 @@ export default function App(){
         <a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a>
         <a href={CONFIG.github} target="_blank" rel="noreferrer">GitHub</a>
         <a href={CONFIG.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-        <button className="theme-btn" onClick={()=>setDark(!dark)} aria-label="Toggle dark mode">{dark?"☀":"🌙"}</button>
+        <button className="theme-btn" onClick={()=>setDark(!dark)} aria-label={dark?"Switch to light mode":"Switch to dark mode"} aria-pressed={dark} title={dark?"Light mode":"Dark mode"}>{dark?"☀ Light":"🌙 Dark"}</button>
       </div>
     </nav>
     <header id="top" className="hero"><div className="mesh"><span className="blob b1"/><span className="blob b2"/><span className="blob b3"/></div><div className="hero-grid"><div className="hero-copy">
@@ -215,7 +228,7 @@ export default function App(){
         <div><Counter to={8}/><span>shipped products</span></div>
         <div><Counter to={92} suffix="%"/><span>AssureX accuracy (synthetic test set)</span></div>
         <div><Counter to={71} suffix="/71"/><span>ClientHunter tests passing</span></div>
-        <div><Counter to={17} suffix="/17"/><span>PortfolioMind tests passing</span></div>
+        <div><Counter to={23} suffix="/23"/><span>PortfolioMind tests passing</span></div>
       </div>
     </header><Marquee/>
     <section id="work" className="section">
@@ -292,7 +305,7 @@ export default function App(){
     </section>
     <section className="section proof-sec rv"><p className="eyebrow">06 · Proof, not promises</p><h2>Every claim on this page can be checked</h2><div className="grid three">
 <article className="card quote"><p>“92% accuracy — labelled synthetic, never inflated to 100%. Uncertain claims go to a human.”</p><b>AssureX, honestly reported</b></article>
-<article className="card quote"><p>“The assistant on this page answers from my real portfolio and says so when it doesn't know.”</p><b>PortfolioMind, live above</b></article>
+<article className="card quote"><p>“The assistant on this page answers from my real portfolio and never invents an answer.”</p><b>PortfolioMind, live above</b></article>
 <article className="card quote"><p>“Eight products, each with a demo video and a public repo. Click anything and verify it.”</p><b>GitHub, open for inspection</b></article></div></section>
     <Contact/>
     <footer><div className="foot-grid">
