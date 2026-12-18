@@ -11,7 +11,7 @@ import nodemailer from "nodemailer";
 
 const env = process.env;
 const OWNER_EMAIL = "jawadulbahar@gmail.com";
-const PORTFOLIO = "https://jawad-portfolio-nine.vercel.app";
+const PORTFOLIO = "https://jawadulbahar.vercel.app";
 const GITHUB = "https://github.com/Jawad-Ul-Bahar";
 const LINKEDIN = "https://www.linkedin.com/in/jawadulbahar";
 
@@ -52,7 +52,7 @@ function inboxHtml({ name, email, subject, message }) {
     <div style="background:#fdf6e3;padding:36px 44px;border-bottom:2px solid #c9a227">
       <div style="color:#a8841a;letter-spacing:3px;font:700 12px Arial">&#10022; NEW PORTFOLIO INQUIRY</div>
       <div style="font-size:32px;line-height:1.25;margin-top:12px;color:#221c10">Someone wants to work<br>with you, Jawad</div>
-      <div style="color:#7a7263;margin-top:10px;font-size:15px">Received via jawad-portfolio-nine.vercel.app</div>
+      <div style="color:#7a7263;margin-top:10px;font-size:15px">Received via jawadulbahar.vercel.app</div>
     </div>
     <div style="padding:32px 44px">
       ${row("NAME", esc(name))}

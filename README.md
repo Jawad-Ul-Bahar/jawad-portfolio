@@ -1,6 +1,6 @@
 # Jawad Ul Bahar | Full-Stack AI Developer | Python • React • AI Automation | SQL & MongoDB
 
-🌐 **Live site:** [https://jawad-portfolio-nine.vercel.app](https://jawad-portfolio-nine.vercel.app)
+🌐 **Live site:** [https://jawadulbahar.vercel.app](https://jawadulbahar.vercel.app)
 
 Personal portfolio website with **PortfolioMind**, an AI assistant trained on
 Jawad's skills, projects and services. Built with React + Vite, deployed on
