@@ -215,7 +215,7 @@ export default function App(){
   if(dash) return <Dashboard/>;
   return <div>
     <nav>
-      <a className="logo" href="#top"><span className="logo-mark">J</span><img className="logo-photo" src="/img/jawad-photo.png" alt="Jawad Ul Bahar"/><span>Jawad Ul Bahar</span></a>
+      <a className="logo" href="#top"><img className="logo-mark-img" src="/favicon.svg?v=3" alt="JB logo"/><span>Jawad Ul Bahar</span></a>
       <div className="nav-links">
         <a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a>
         <a href={CONFIG.github} target="_blank" rel="noreferrer">GitHub</a>

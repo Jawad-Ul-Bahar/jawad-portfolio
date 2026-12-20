@@ -91,7 +91,7 @@ body{font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
 h1,h2,.foot-name{font-family:'Playfair Display',Georgia,serif}
 nav{padding:.7rem 5vw;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 var(--border)}
 .logo{display:flex;gap:.55rem;align-items:center;font-weight:800}
-.logo-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#171410;background:linear-gradient(135deg,var(--gold2),var(--gold));font-family:'Playfair Display',serif;box-shadow:0 6px 18px #c9971c55}
+.logo-mark-img{width:36px;height:36px;border-radius:10px;box-shadow:0 6px 18px #c9971c44}
 .nav-links a{position:relative;font-weight:600}
 .nav-links a:after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
 .nav-links a:hover:after{width:100%}
@@ -269,8 +269,7 @@ footer{background:var(--ink);color:#cfc6b4;margin-top:4rem;padding:3.4rem 5vw 1.
 @media(max-width:900px){
   /* header photo beside name, hero photo removed on mobile */
   .logo{gap:.6rem}
-  .logo-mark{display:none}
-  .logo-photo{display:block;width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--gold);box-shadow:0 6px 16px #c9971c44}
+  .logo-mark-img{width:42px;height:42px}
   .photo-wrap{display:none}
   .hero{padding-top:2.6rem}
   /* hero buttons: primary full row, two balanced below */
@@ -288,7 +287,7 @@ footer{background:var(--ink);color:#cfc6b4;margin-top:4rem;padding:3.4rem 5vw 1.
 }
 @media(max-width:560px){
   .logo{font-size:1.02rem}
-  .logo-photo{width:44px;height:44px}
+  .logo-mark-img{width:40px;height:40px}
   .cert-wrap .cert{padding:.7rem}
 }
 .cert-wrap .cert{justify-content:space-between;background:linear-gradient(165deg,var(--surface),color-mix(in srgb,var(--gold) 10%,var(--surface)))}
