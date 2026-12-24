@@ -236,7 +236,7 @@ export default function App(){
       <div className="stats">
         <div><Counter to={8}/><span>shipped products</span></div>
         <div><Counter to={92} suffix="%"/><span>AssureX accuracy (synthetic test set)</span></div>
-        <div><Counter to={71} suffix="/71"/><span>ClientHunter tests passing</span></div>
+        <div><Counter to={94} suffix="/94"/><span>ClientHunter tests passing</span></div>
         <div><Counter to={26} suffix="/26"/><span>PortfolioMind tests passing</span></div>
       </div>
     </header><Marquee/>
